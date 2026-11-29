@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Invert Tile</string>
     <string name="tile_invert_on">Inverted Mode: On</string>
     <string name="tile_invert_off">Inverted Mode: Off</string>
     <string name="tile_invert_description">Toggle color inversion</string>
