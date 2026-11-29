@@ -24,7 +24,6 @@
             android:name=".InvertTileService"
             android:label="@string/tile_invert_description"
             android:icon="@mipmap/ic_launcher"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TOGGLE"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
