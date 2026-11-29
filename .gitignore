@@ -1,2 +1,2 @@
-artifact.zip
-build_output/
+artifact*.zip
+build_output*/
