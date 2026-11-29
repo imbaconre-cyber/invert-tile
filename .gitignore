@@ -1,3 +1,6 @@
 artifact*.zip
+debug_artifact.zip
+debug_build/
 build_output*/
-*.png
+qs_panel.png
+*.txt
