@@ -14,11 +14,13 @@ class InvertTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
+        Log.d(TAG, "onClick called")
         toggleInversion()
     }
 
     override fun onStartListening() {
         super.onStartListening()
+        Log.d(TAG, "onStartListening called")
         updateTile()
     }
 
@@ -33,13 +35,21 @@ class InvertTileService : TileService() {
 
     private fun toggleInversion() {
         val enabled = isInversionEnabled()
-        Settings.Secure.putInt(contentResolver, KEY_INVERSION, if (enabled) 0 else 1)
+        val newState = if (enabled) 0 else 1
+        Log.d(TAG, "toggleInversion: $enabled -> $newState")
+        try {
+            Settings.Secure.putInt(contentResolver, KEY_INVERSION, newState)
+            Log.d(TAG, "Setting written successfully")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to write setting", e)
+        }
         updateTile()
     }
 
     private fun updateTile() {
         val tile = qsTile ?: return
         val enabled = isInversionEnabled()
+        Log.d(TAG, "updateTile: enabled=$enabled")
 
         tile.state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = if (enabled) "Invert On" else "Invert Off"
